@@ -1,0 +1,6 @@
+/**
+ * JSONArray
+ */
+public class JSONArray {
+
+}
