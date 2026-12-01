@@ -23,6 +23,10 @@ import java.util.HashMap;
          System.out.println(bar());
          Scanner scanner = new Scanner(System.in); 
          String difficulty = scanner.nextLine().toLowerCase(); 
+         if (!difficulty.equals("easy") && !difficulty.equals("medium") && !difficulty.equals("hard")) {
+             System.out.println("Invalid difficulty level. Please try again.");
+             return createURL();
+         }
          System.out.println("You selected: " + difficulty);
          System.out.println(bar());
          System.out.println(); 
@@ -51,8 +55,8 @@ import java.util.HashMap;
          System.out.println(bar());
 
          int category = scanner.nextInt();
+         System.out.println("You selected category: " + category);
          category = numConverter(category);
-         System.out.println("You selected: " + category);
          System.out.println(bar());
          System.out.println(); 
 
@@ -91,13 +95,18 @@ import java.util.HashMap;
              JSONObject question = results.getJSONObject(i);
              System.out.println(question.getString("question"));
              String answer = scanner.nextLine(); 
-             if (answer.equals(question.getString("correct_answer"))) {
+             answer = answer.toLowerCase().trim(); 
+             if (question.getString("correct_answer").toLowerCase().trim().equals(answer)) {
+                System.out.println("Correct!");
                  score++;
+             }
+             else {
+                System.out.println("Incorrect. The correct answer is: " + question.getString("correct_answer"));
              }
          }
          return score;
      }
-     public void continueGame() throws IOException, InterruptedException {
+     public boolean continueGame() throws IOException, InterruptedException {
         TriviaGame game = new TriviaGame();
         boolean gameRunning = true; 
         Scanner scanner = new Scanner(System.in); 
@@ -109,11 +118,12 @@ import java.util.HashMap;
                 System.out.println("Thank you for playing!");
                 gameRunning = false;
             } else if (input.equalsIgnoreCase("yes")) {
-                System.out.println(game.startGame()); 
+                return gameRunning = true; 
             } else {
                 System.out.println("Please enter 'yes' or 'no'.");
             }
         }
+        return gameRunning;
      }
     public static String bar() {
         return "-------------------------------------"; 
@@ -133,20 +143,22 @@ import java.util.HashMap;
         converter.put(11, 19);
         converter.put(12, 20);
         converter.put(13, 21);
-        converter.put(14, 22);
-        converter.put(15, 23);
-        converter.put(16, 24);
-        converter.put(17, 25); 
-        converter.put(18, 26);
-        converter.put(19, 27);
-        converter.put(20, 28);
+        converter.put(14, 26);
+        converter.put(15, 27);
+        converter.put(16, 28);
+        converter.put(17, 29); 
+        converter.put(18, 30);
+        converter.put(19, 31);
+        converter.put(20, 32);
         return converter.get(num); 
     }
 
     public static void main(String[] args) throws Exception {
         TriviaGame game = new TriviaGame();
-        System.out.println(game.startGame()); 
-        game.continueGame(); 
-        
+        boolean gameRunning = true; 
+        while (gameRunning) {
+            System.out.println("You got " + game.startGame() + " correct answers!");
+            gameRunning = game.continueGame(); 
+        }
     }
 } 
